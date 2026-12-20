@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Campus Digital Twin 3D Web Prototype - Interactive University Campus Exploration" />
+    <title>Campus Digital Twin 3D</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <!-- 3D Canvas Viewport -->
+      <canvas id="campus-canvas" class="campus-canvas" data-testid="canvas3d" tabindex="0" aria-label="3D Campus Viewport"></canvas>
+
+      <!-- HUD Overlay Layer -->
+      <div id="hud-overlay" class="hud-overlay" aria-live="polite">
+        <!-- Top Bar: Header & Telemetry -->
+        <header class="hud-top-bar">
+          <div class="hud-brand glass-panel">
+            <h1 class="hud-title">Centennial Campus</h1>
+            <div id="zone-badge" class="zone-badge" data-testid="zone-badge">
+              <span class="pulse-dot"></span>
+              <span id="zone-name">📍 Centennial Plaza &amp; Gardens</span>
+            </div>
+          </div>
+
+          <!-- Performance Telemetry HUD Badge -->
+          <div id="fps-badge" class="fps-badge glass-panel" data-testid="fps-badge">
+            <div class="stat-row">
+              <span class="stat-label">FPS:</span>
+              <span id="perf-fps" class="stat-value highlight">--</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Draw Calls:</span>
+              <span id="perf-drawcalls" class="stat-value">--</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Triangles:</span>
+              <span id="perf-triangles" class="stat-value">--</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Frame Time:</span>
+              <span id="perf-frametime" class="stat-value">-- ms</span>
+            </div>
+          </div>
+        </header>
+
+        <!-- Center Reticle & Interaction Crosshair -->
+        <div id="crosshair-container" class="crosshair-container">
+          <div id="crosshair" class="crosshair" data-testid="crosshair">
+            <div class="crosshair-dot"></div>
+            <div class="crosshair-ring"></div>
+          </div>
+          <div id="interaction-prompt" class="interaction-prompt hidden" data-testid="interaction-prompt">
+            <span class="prompt-key">[E]</span> <span id="prompt-text">Inspect Department</span>
+          </div>
+        </div>
+
+        <!-- Pointer Lock Click-to-Explore Invitation -->
+        <div id="pointer-lock-prompt" class="pointer-lock-prompt glass-panel">
+          <p class="prompt-title">Click viewport to navigate</p>
+          <p class="prompt-subtitle">Use mouse to look around &bull; Press ESC to release cursor</p>
+        </div>
+
+        <!-- Bottom Bar: Navigation Controls & Quick Teleport -->
+        <footer class="hud-bottom-bar">
+          <div id="controls-help" class="controls-help glass-panel" data-testid="controls-help">
+            <div class="controls-grid">
+              <div class="control-item"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> <span>Fly</span></div>
+              <div class="control-item"><kbd>Space</kbd> <span>Ascend</span></div>
+              <div class="control-item"><kbd>Shift</kbd>/<kbd>C</kbd> <span>Descend</span></div>
+              <div class="control-item"><kbd>ESC</kbd> <span>Release Mouse</span></div>
+            </div>
+            <div class="teleport-links">
+              <span class="teleport-label">Quick Jump:</span>
+              <button class="teleport-btn" data-zone="plaza" title="Plaza">[1] Plaza</button>
+              <button class="teleport-btn" data-zone="cs" title="Computer Science">[2] CS Hall</button>
+              <button class="teleport-btn" data-zone="arts" title="Arts Pavilion">[3] Arts</button>
+              <button class="teleport-btn" data-zone="science" title="Science Lab">[4] Science</button>
+              <button class="teleport-btn" data-zone="admin" title="Administration">[5] Admin</button>
+              <button class="teleport-btn scenery-btn" data-scenery="koi" title="NE Zen Koi Sanctuary">[6] Koi Lagoon</button>
+              <button class="teleport-btn scenery-btn" data-scenery="spaceport" title="NW Robotics Spaceport">[7] Spaceport</button>
+              <button class="teleport-btn scenery-btn" data-scenery="market" title="SE Autumn Sculpture Market">[8] Market</button>
+              <button class="teleport-btn scenery-btn" data-scenery="paleo" title="SW Dino &amp; Conservatory">[9] Dino Park</button>
+              <span class="teleport-divider">|</span>
+              <button class="teleport-btn lighting-btn active" data-time="daylight" title="Crisp Daylight HDRI">☀ Day</button>
+              <button class="teleport-btn lighting-btn" data-time="sunset" title="Golden Hour">🌅 Sunset</button>
+              <button class="teleport-btn lighting-btn" data-time="twilight" title="Night Campus Lights">🌙 Night</button>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+      <!-- Pre-Staged Containers for Milestone M2 & M3 -->
+      <div id="modal-container" class="modal-container hidden" data-testid="info-modal" role="dialog" aria-modal="true" aria-hidden="true"></div>
+      <div id="chat-container" class="chat-container" data-testid="chat-container"></div>
+      <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+      <!-- Landing Dashboard -->
+      <div id="landing-dashboard" class="landing-dashboard hidden">
+        <div class="dashboard-content glass-panel">
+          <h1>University Portal</h1>
+          <div class="notice-board">
+            <h3>Campus Collection Showcase</h3>
+            <p>Explore upgraded PBR architecture, a 1M-particle Bellagio fountain with swimming Koi, and 4 unique quadrant sceneries: Zen Koi Sanctuary, Aerospace Spaceport, Autumn Sculpture Market, and Dino Botanical Conservatory!</p>
+          </div>
+          <button id="enter-campus-btn" class="enter-campus-btn">Enter Campus</button>
+        </div>
+      </div>
+
+      <!-- Initial Loading Screen -->
+      <div id="loading-screen" class="loading-screen" data-testid="loading-screen">
+        <div class="loading-card glass-panel">
+          <div class="loading-spinner"></div>
+          <h2 class="loading-title">Campus Digital Twin</h2>
+          <p class="loading-subtitle">Synthesizing 3D procedural campus environment...</p>
+          <div class="loading-progress-bar">
+            <div id="loading-bar-fill" class="loading-bar-fill"></div>
+          </div>
+          <p id="loading-status" class="loading-status">Building procedural architecture &amp; lighting</p>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

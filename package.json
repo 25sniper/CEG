@@ -1,0 +1,15 @@
+{
+  "name": "digital-twin-campus",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm run dev --prefix prototype",
+    "build": "npm run build --prefix prototype",
+    "preview": "npm run preview --prefix prototype",
+    "test": "npm test --prefix prototype",
+    "test:adversarial": "npm run test:adversarial --prefix prototype"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  }
+}
