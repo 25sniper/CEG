@@ -3,6 +3,7 @@ import { EnvironmentBuilder } from './EnvironmentBuilder';
 import { BuildingBuilder } from './BuildingBuilder';
 import { BatchRegistry } from './BatchRegistry';
 import { CampusCollectionEnhancer, type TimeOfDayPreset } from './CampusCollectionEnhancer';
+import { resolvePublicAsset } from '../core/assetUrl';
 
 export interface CampusSceneOptions {
   canvas: HTMLCanvasElement;
@@ -108,7 +109,7 @@ export class CampusScene {
     this.scene.add(campusGroup);
 
     // Upgrade batched materials with real CC0 PBR textures asynchronously
-    void this.batchRegistry.loadPBRTextures('./assets/pbr');
+    void this.batchRegistry.loadPBRTextures(resolvePublicAsset('assets/pbr'));
 
     this.setupDynamicPosters();
     this.setupWeatherAndFountain();

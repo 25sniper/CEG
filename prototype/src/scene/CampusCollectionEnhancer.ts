@@ -3,6 +3,7 @@ import { GLTFLoader, type GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js';
 import * as SkeletonUtils from 'three/examples/jsm/utils/SkeletonUtils.js';
+import { resolvePublicAsset } from '../core/assetUrl';
 
 interface ActiveAnimation {
   mixer: THREE.AnimationMixer;
@@ -100,7 +101,7 @@ export class CampusCollectionEnhancer {
 
     this.gltfLoader = new GLTFLoader();
     this.dracoLoader = new DRACOLoader();
-    this.dracoLoader.setDecoderPath('./draco/');
+    this.dracoLoader.setDecoderPath(resolvePublicAsset('draco/'));
     this.gltfLoader.setDRACOLoader(this.dracoLoader);
   }
 
@@ -138,7 +139,7 @@ export class CampusCollectionEnhancer {
       pmrem.compileEquirectangularShader();
       const rgbe = new RGBELoader();
       rgbe.load(
-        './assets/hdri/kloofendal_43d_clear_puresky_2k.hdr',
+        resolvePublicAsset('assets/hdri/kloofendal_43d_clear_puresky_2k.hdr'),
         (hdrTex) => {
           if (this.disposed) {
             hdrTex.dispose();
@@ -288,7 +289,7 @@ export class CampusCollectionEnhancer {
   }
 
   private loadGLTF(relativePath: string): Promise<GLTF | null> {
-    const url = `./assets/models/${relativePath}`;
+    const url = resolvePublicAsset(`assets/models/${relativePath}`);
     if (!this.cache.has(url)) {
       const promise = new Promise<GLTF | null>((resolve) => {
         this.gltfLoader.load(

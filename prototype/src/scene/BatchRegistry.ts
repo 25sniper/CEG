@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { resolvePublicAsset } from '../core/assetUrl';
 
 interface PbrMaterialSpec {
   folder: string;
@@ -220,7 +221,7 @@ export class BatchRegistry {
    * Asynchronously upgrades standard campus materials with staged CC0 PBR texture sets.
    * Safe no-op in headless/JSDOM unit tests.
    */
-  public loadPBRTextures(basePath: string = './assets/pbr'): Promise<void> {
+  public loadPBRTextures(basePath: string = resolvePublicAsset('assets/pbr')): Promise<void> {
     if (
       typeof window === 'undefined' ||
       typeof document === 'undefined' ||

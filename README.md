@@ -9,8 +9,11 @@ An open-source, zero-backend, WebGL-powered **3D Digital Twin** built with **Vit
 [![Built with Three.js](https://img.shields.io/badge/Three.js-0.169-0284c7?style=flat-square&logo=threedotjs)](https://threejs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.5-3178c6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.4-646cff?style=flat-square&logo=vite)](https://vitejs.dev/)
-[![GitHub Pages Ready](https://img.shields.io/badge/Deploy-GitHub%20Pages-10b981?style=flat-square&logo=github)](https://25sniper.github.io/CEG/)
+[![GitHub Pages Live](https://img.shields.io/badge/Live%20Site-CEG%20Red%20Building-b91c1c?style=flat-square&logo=github)](https://25sniper.github.io/CEG/)
+[![Campus Demo](https://img.shields.io/badge/Demo-Multi--Quad%20Campus-10b981?style=flat-square&logo=github)](https://25sniper.github.io/CEG/demo/)
 [![PRs Welcome](https://img.shields.io/badge/Contributors-Welcome-f59e0b?style=flat-square)](#-call-for-contributors-bring-anna-university-to-life)
+
+**🔗 Live Deployments:** [**`CEG/` — Iconic CEG Red Building (Main Site)**](https://25sniper.github.io/CEG/) · [**`CEG/demo/` — Multi-Quad Campus Digital Twin Demo**](https://25sniper.github.io/CEG/demo/)
 
 </div>
 
@@ -43,7 +46,16 @@ Yet most people can only experience campus life if they are physically in Guindy
 
 ## 🏗️ What’s Already Built & Working
 
-The repository already ships a complete, high-performance 3D campus foundation in [`prototype/`](prototype/) with curated PBR textures, 2K HDRI sky reflections, Draco-compressed meshes, animated characters/wildlife, and interactive controls:
+The repository hosts two complementary WebGL experiences built from a single Vite bundle in [`prototype/`](prototype/):
+
+### 0. Main Site (`https://25sniper.github.io/CEG/`) — Standalone CEG Red Building
+- **Iconic Indo-Saracenic Heritage Landmark**: Procedural PBR reconstruction of CEG’s signature Red Building (`CEGRedBuildingReconstructor`) featuring brick colonnades, arched verandas, limestone cornice bands, Mangalorean terracotta hip roofs, forecourt drive, and palm grove.
+- **Live Animated Clocktower**: 4-sided clocktower dial with live synchronized hour/minute/second hands (`window.__CAMPUS_PERF__` telemetry built in).
+- **Interactive Controls & Presets**: Instant load directly into 3D with `OrbitControls` + `WASD`/Arrow flight glide, **9 curated camera presets** (`Front Plaza`, `Clocktower`, `Arch Corridor`, `Inner Courtyard`, `Aerial Drone`, etc.), **Day / Sunset / Night** lighting switcher, **Classic / Tamil + EN** facade signboard toggle, and click-to-inspect structural wing details.
+
+### Full Multi-Quad Campus Digital Twin Demo (`https://25sniper.github.io/CEG/demo/`)
+
+The interactive sandbox at [`/demo/`](https://25sniper.github.io/CEG/demo/) expands outward into a multi-quad campus playground with curated PBR textures, 2K HDRI sky reflections, Draco-compressed meshes, animated characters/wildlife, and interactive controls:
 
 ### 1. Core Architectural Halls (World-Space PBR + Detailed Interiors)
 - **`[2]` Computer Science & Engineering Hall (North)** — Modern glass curtain-wall & steel atrium (`Facade023A` PBR with night-emissive windows), tension-strutted entrance canopy, pitched skylight, rooftop solar panels & antennas, interior server racks/workstations, dynamic display banner, and animated robotics mascots (`George` & `Leela`).
@@ -76,7 +88,7 @@ Right now, this digital twin establishes the **interactive 3D engine, PBR materi
 
 #### 🏛️ 1. 3D Artists, Architects & Blender Creators
 Help replace generic template structures with iconic **CEG & Anna University landmarks** (exported as lightweight `.glb` / `.gltf` with baked or 512px/1K PBR textures):
-- **The Iconic CEG Red Building & Clocktower** (exact Indo-Saracenic arches, porches, and clock face detailing)
+- **The Iconic CEG Red Building & Clocktower** (refine the standalone `CEG/` Red Building with closer Indo-Saracenic ornamental arches, interior halls, and courtyard gardens)
 - **Vivekananda Auditorium (Vivek Audi)** & **Tagore Auditorium**
 - **Academic Departments**: DoCSE, ECE, EEE, Mechanical, Civil, IT, IST, Mining, Printing, **AC Tech**, and **SAP (School of Architecture & Planning)**
 - **Campus Life Landmarks**: **CEG Main Gate**, **Knowledge Park**, **Central Library**, **CEG Canteen / Nescafé**, **Hostel Blocks**, **Sports Grounds**, and **Anna University Crest/Signage**
@@ -111,7 +123,9 @@ cd CEG/prototype
 npm install
 npm run dev
 ```
-Open **[http://localhost:5173/](http://localhost:5173/)** in your browser and click **Enter Campus**.
+Open:
+- **[http://localhost:5173/](http://localhost:5173/)** — Standalone **CEG Red Building** viewer (`CEG/`).
+- **[http://localhost:5173/demo/](http://localhost:5173/demo/)** — Full **Multi-Quad Campus Digital Twin Demo** (`CEG/demo/`) and click **Enter Campus**.
 
 ### Build & Verify
 ```bash
@@ -124,6 +138,16 @@ npx vitest run tests/unit/M1Implementation.test.ts  # Core scene, batching, zone
 
 ## 🎮 Controls & Shortcuts
 
+### Main Site (`CEG/` — Red Building Viewer)
+| Input | Action |
+|---|---|
+| `Left Drag` / `Scroll` / `Right Drag` | Orbit, zoom, and pan around the Red Building |
+| `W` `A` `S` `D` / `Arrow Keys` / `Q` `E` | Free-glide horizontally and vertically |
+| `Click Building Part` | Inspect structural metadata (clocktower, porticos, courtyard, wings) |
+| Bottom Camera Strip | Smoothly fly between 9 architectural presets |
+| Top Lighting & Sign Buttons | Switch `Day` / `Sunset` / `Night` & `Classic` / `Tamil + EN` crest |
+
+### Campus Demo (`CEG/demo/` — Multi-Quad Digital Twin)
 | Input | Action |
 |---|---|
 | `Click Viewport` | Lock mouse cursor for free look (`ESC` to release) |
@@ -146,18 +170,22 @@ CEG/
 ├── PROJECT.md                         # Architecture & spatial coordinate contracts
 ├── package.json                       # Convenience workspace scripts
 └── prototype/                         # Core Vite + TypeScript + Three.js application
-    ├── index.html                     # Viewport, HUD telemetry, quick jumps, landing overlay
-    ├── vite.config.ts                 # Configured with base: './' for static / GitHub Pages hosting
+    ├── index.html                     # Main domain (CEG/): standalone Red Building viewer
+    ├── demo/
+    │   └── index.html                 # Demo subpath (CEG/demo/): multi-quad Campus Digital Twin
+    ├── vite.config.ts                 # Multi-page build (base: './') for static / GitHub Pages
     ├── public/
     │   ├── assets/
     │   │   ├── hdri/                  # 2K Poly Haven sky environment map
-    │   │   ├── pbr/                   # 512px CC0 PBR texture sets (color/normal/rough/emissive)
+    │   │   ├── pbr/                   # 512px CC0 PBR sets (+ ceg_red/ architectural textures)
     │   │   └── models/                # Curated GLB/GLTF models (Poly Haven, Quaternius, Kenney, KayKit)
     │   └── draco/                     # Three.js Draco WASM decoders
     ├── src/
-    │   ├── main.ts                    # App orchestrator, telemetry hooks, quick teleports, lighting toggles
+    │   ├── red-building-main.ts       # Main Red Building entry (Orbit + WASD + presets + clock)
+    │   ├── red-building-demo/         # Procedural CEGRedBuildingReconstructor & camera presets
+    │   ├── main.ts                    # Campus Demo orchestrator, telemetry, teleports, lighting
     │   ├── controls/GhostControls.ts  # 6-DOF pointer-lock flight navigation
-    │   ├── core/                      # EventBus & PerformanceMonitor (window.__CAMPUS_PERF__)
+    │   ├── core/                      # assetUrl subpath resolver, EventBus & PerformanceMonitor
     │   └── scene/
     │       ├── BatchRegistry.ts       # 23-material batching + triplanar world-space UV PBR loader
     │       ├── BuildingBuilder.ts     # Procedural 4-hall architectural geometry
@@ -177,7 +205,9 @@ This repository includes [`.github/workflows/deploy.yml`](.github/workflows/depl
 To enable it on your fork or main repository:
 1. Open **Settings → Pages** on GitHub.
 2. Under **Build and deployment → Source**, choose **GitHub Actions**.
-3. Your live 3D campus will be published automatically at **`https://25sniper.github.io/CEG/`**.
+3. Your live site will publish automatically with two routes:
+   - **`https://25sniper.github.io/CEG/`** — Standalone CEG Red Building
+   - **`https://25sniper.github.io/CEG/demo/`** — Full Multi-Quad Campus Digital Twin Demo
 
 ---
 

@@ -30,3 +30,15 @@ desktop.ini
 # Environment files
 .env
 .env.*
+
+# Local-only PRD workbench, large reference datasets, and raw studio exports
+Product Requirements Document.txt
+docs/anna-university-assets/
+prototype/public/assets/ceg-references/
+prototype/public/assets/models/ceg-red-building.glb
+prototype/red-building-demo.html
+prototype/src/red-building-demo/glbExporter.ts
+prototype/src/red-building-demo/nlRefinement.ts
+prototype/src/red-building-demo/main.ts
+prototype/src/red-building-demo/style.css
+prototype/tests/unit/RedBuildingDemo.test.ts
